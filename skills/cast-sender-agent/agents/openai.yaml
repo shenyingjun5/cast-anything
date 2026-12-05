@@ -1,0 +1,4 @@
+interface:
+  display_name: "蜡笔投屏 Agent"
+  short_description: "查找、预检并投送图片、视频、PDF 文档到电视或大屏设备"
+  default_prompt: "Use $cast-sender-agent to find the requested media, select the target screen, cast it, and verify playback."

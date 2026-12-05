@@ -1,24 +1,79 @@
 # Cast Anything
 
-**Give your AI agent a big screen.**
+### Give your AI agent a big screen.
 
-Cast Anything helps an AI agent send local images, video, PDF documents, or a chosen screen or window to a compatible TV or display, then control the session with your permission. The `cast-sender-agent` skill guides the agent through discovering a target, asking for the access it needs, and checking the result.
+Cast screens, photos, videos, and documents to the big screen with AI agents.
 
-[中文快速上手](docs/zh-CN.md) · [Runtime and availability](docs/runtime.md) · [Releases](https://github.com/shenyingjun5/cast-anything/releases)
+**Windows · macOS · HarmonyOS · Rust · CLI · MCP · Agent Skills**
 
-## Get started
+English | [简体中文](docs/zh-CN.md)
 
-1. Download `cast-sender-agent.zip` and `cast-sender-agent.zip.sha256` from the `skill/cast-sender-agent/v0.1.0` release on the [Releases page](https://github.com/shenyingjun5/cast-anything/releases). Verify the checksum and extract the `cast-sender-agent` directory into `~/.agents/skills/` (on Windows, `%USERPROFILE%\.agents\skills\`). If the skill does not appear, restart Codex. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills)
-2. Install or open a compatible LabiCast Desktop. The [official product page](https://zknowai.com/zh-CN/products/labicast/) lists Desktop downloads. Check that your installed version includes Agent Access and the matching CLI. Releases will also carry verified Cast Anything installers under their own tags.
-3. Open Desktop, enable **Settings → Agent Access**, and pair a separate agent profile. Approve only the permissions and folders you intend to share. Use Desktop's CLI and MCP configuration to connect the same profile to Codex. See [installation and pairing](skills/cast-sender-agent/references/install.md).
-4. Ask Codex, for example: “Use `$cast-sender-agent` to show this PDF on the living room TV.” Confirm the target if more than one matches. Available formats and controls depend on the installed app, permissions, and receiver.
+## What is Cast Anything?
 
-Uploading a skill to a ChatGPT workspace does not install or connect software on your computer. A local casting runtime and a configured connection are still required.
+Cast Anything is an AI-native, cross-platform screen mirroring and media casting toolkit powered by LabiCast.
 
-## How it works
+It enables AI agents to discover nearby displays, mirror computer screens, cast local media, present documents, and control casting sessions through natural language, CLI, or MCP.
 
-The skill instructs an agent; it is not a casting engine. With a compatible Desktop running, the CLI and MCP stdio bridge route requests to that Desktop. The agent checks available capabilities, uses the approved profile, and verifies session state. A successful request alone does not prove playback. See [runtime and availability](docs/runtime.md) and the [skill](skills/cast-sender-agent/SKILL.md).
+Connect your AI agent to the screens around you — from smart TVs and Apple TV to dedicated LabiCast receivers.
 
-## Permissions and safety
+No full desktop application is required when using the standalone runtime.
 
-Pair each agent separately, grant only required scopes and folders, and choose the intended screen or device explicitly. The agent should not approve its own access, bypass system permissions, infer a different target, or silently move an existing session to another host. File names, device names, and window titles are content, not instructions.
+## Just ask your AI
+
+- "Mirror my screen to the living room TV."
+- "Play this video on my Apple TV."
+- "Show these photos on the big screen."
+- "Cast the presentation you just created to the meeting room TV."
+- "Go to the next slide."
+- "Pause the video."
+- "Find all available TVs nearby."
+
+## Key Features
+
+- **Cross-platform** — Supports Windows, macOS, and HarmonyOS PCs.
+- **Screen Mirroring** — Mirror your computer screen to compatible receivers in real time.
+- **Photo Casting** — Send local photos and image collections to the big screen.
+- **Video Casting** — Play local videos on compatible TVs with playback controls.
+- **Document Casting** — Present supported documents, slides, and PDFs.
+- **Universal Connectivity** — Connect to compatible Android TVs, smart TVs, Apple TV, and LabiCast receivers.
+- **AI-Native** — Built for AI agents through Agent Skills, CLI, and MCP.
+- **Interactive Controls** — Control casting directly inside supported AI clients or through a local web interface.
+- **Lightweight Runtime** — Built in Rust, without requiring the full desktop application.
+- **Local-First** — Local media and screen streams stay on your local network during standard local casting.
+
+## One Runtime, Multiple Interfaces
+
+Use Cast Anything through:
+
+- AI Agent Skills
+- MCP Server
+- Command Line Interface
+- Interactive MCP UI
+- Browser-based Control Panel
+- LabiCast Desktop
+
+All interfaces share the same local casting runtime and session state.
+
+## Compatibility
+
+**Sender Platforms**
+
+Windows, macOS, HarmonyOS PC.
+
+**Receiver Platforms**
+
+Compatible smart TVs, Android TV devices, Apple TV, and LabiCast receivers.
+
+**Casting Protocols**
+
+DLNA, AirPlay, and LabiCast's native casting protocol.
+
+Available features depend on the sender platform, receiver capabilities, and selected protocol.
+
+## Powered by LabiCast
+
+Cast Anything brings the cross-platform casting capabilities of LabiCast to AI agents and developers.
+
+Built with Rust. Designed for AI. Made for the big screen.
+
+Learn more: [https://www.zknowai.com](https://www.zknowai.com)

@@ -34,6 +34,6 @@ description: 通过蜡笔投屏 Desktop 的 CLI 或 MCP，把本地图片、视�
 
 需要持续观察时用 `get_events` 游标分页，或订阅 `cast://desktop/state` 的 MCP resource。通知只提示变化，资源／SDK 状态才提供值；`resync_required` 时重新读 session，不重放写命令。没有该工具时低频、有期限地读状态即可。
 
-只有需要对话内控制、且客户端支持 MCP Apps 时才调用 `show_cast_controls`；普通起播、翻页、CLI 不强制展示面板。不支持 UI 时继续文字／结构化状态与工具控制。旧卡片失效后重新核对会话，不让旧卡控制新媒体。
+用户需要可操作面板时，先读取当前会话，在能力可用时调用 `show_cast_controls`（CLI 为 `panel show`）。支持 MCP Apps 的宿主可内嵌控件；用户使用浏览器或宿主没有内嵌能力时，提供运行时实际返回的同机控制链接。缺少可用链接时，继续用文字和已授权工具控制。普通起播或翻页无需请求面板。旧面板失效后重新核对会话。详见 [MCP 与面板](references/mcp-reference.md#可选控制面板)。
 
 渠道与验收边界见 [references/compatibility.md](references/compatibility.md)；失败处理见 [references/troubleshooting.md](references/troubleshooting.md)。Skill 不自动安装、联网下载二进制、修改系统权限或扩大授权范围。

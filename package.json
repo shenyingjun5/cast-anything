@@ -1,0 +1,15 @@
+{
+  "name": "cast-anything",
+  "version": "0.1.0-alpha.0",
+  "description": "Set up the LabiCast Runtime and connect it to your local AI agent.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shenyingjun5/cast-anything.git"
+  },
+  "homepage": "https://github.com/shenyingjun5/cast-anything",
+  "engines": { "node": ">=20.10" },
+  "bin": { "cast-anything": "bin/cast-anything.mjs" },
+  "files": ["bin/", "setup/", "skills/cast-sender-agent/", "docs/"],
+  "scripts": { "test": "node --test" }
+}

@@ -5,9 +5,9 @@ description: 通过蜡笔投屏 Desktop 的 CLI 或 MCP，把本地图片、视�
 
 # 蜡笔投屏 Agent
 
-优先使用已连接的蜡笔投屏 MCP，包括已连接的轻量 Runtime；先查 `get_status`，控制当前会话时再查 `get_session`。已有连接可用时直接遵循其能力和授权，不要求重新配置 Desktop。否则用本 Skill 的 `scripts/resolve-cast-sender.*` 定位 CLI。CLI 默认控制正在运行的 Desktop，不自动启动或重新编译 App，也不默认走 `--standalone`。轻量 CLI 可以不包含独立投屏引擎。安装说明见 [references/install.md](references/install.md)。
+优先使用已连接的 Cast Anything MCP；先查 `get_status`，控制当前会话时再查 `get_session`。MCP 未加载时按 [安装和连接](references/install.md) 定位已有官方 Runtime CLI。同机 CLI 可用时可立即完成用户要求的操作。用户要求安装或接通 MCP 时，用已核对的 Cast Anything npm 制品运行 `setup`，或对已有 Runtime 运行技能自带的直接配置脚本。只配置当前宿主，读不到新工具时提示重载。WorkBuddy 首次发现自定义连接器时，引导用户在 WorkBuddy 点「信任」。重载后实际调用 MCP `get_status` 验证连接。
 
-使用需要配对的 Desktop Host 时，在「设置 → Agent 访问」开启入口，为本 Agent 使用独立 profile 配对并由用户批准权限／文件夹。MCP 配置或 CLI 显式选择该 profile；不复用其他 Agent 凭据，不自动批准／扩大权限。凭据存 OS 凭据库，不读取或输出 token。配对方法见 [references/install.md](references/install.md)。
+独立 Runtime 按当前系统用户运行，正常使用不要求打开 Desktop 或办理配对。已连接旧版 Desktop Host 时，按 [旧版连接流程](references/install.md#旧版-desktop-host) 操作。
 
 先查 `get_status`，以 `tools[].available` 为准；未声明的能力不调用。不同 App／CLI 版本可能只有部分工具，不能按版本号或此 Skill 的示例猜测可用性。
 
@@ -40,6 +40,6 @@ description: 通过蜡笔投屏 Desktop 的 CLI 或 MCP，把本地图片、视�
 
 需要持续观察时用 `get_events` 游标分页，或订阅 `cast://desktop/state` 的 MCP resource。通知只提示变化，资源／SDK 状态才提供值；`resync_required` 时重新读 session，不重放写命令。没有该工具时低频、有期限地读状态即可。
 
-用户明确要求控制面板或需要可视交互控制时，若 Host 公布 `show_cast_controls` 且客户端支持 MCP Apps，先用新 `get_session` 核对当前会话，原样传精确 `target` 调用一次 `show_cast_controls`，支持该参数时传 `web_link:false`。优先使用宿主提供的右侧全屏原生面板；宿主只提供正文内嵌时使用其内嵌显示，不声称已在侧栏打开。普通聊天、起播或翻页不重复打开卡片。若原生 UI 不可用，说明实际情况，以文字／结构化状态和已授权工具继续；不擅自打开网页。旧卡片失效后重新核对会话，不让旧卡控制新媒体。CLI 保持独立的显式 `panel show` 行为。 用户明确选择浏览器时，可按 [MCP 与面板](references/mcp-reference.md#可选控制面板) 使用运行时实际提供的同机链接。
+用户需要控制面板时，先用新 `get_session` 核对当前会话，并原样传精确 `target` 调用一次 `show_cast_controls`。用户明确选择 H5，或当前宿主无法显示原生面板时，按 [MCP 与面板](references/mcp-reference.md#可选控制面板) 请求同机链接，直接交付可点击的链接。选择原生面板时，在支持该参数的版本传 `web_link:false`，使用宿主实际提供的侧栏或内嵌显示。普通聊天、起播或翻页不重复打开面板。旧面板失效后重新核对会话；CLI 仍可显式使用 `panel show`。
 
-渠道与验收边界见 [references/compatibility.md](references/compatibility.md)；失败处理见 [references/troubleshooting.md](references/troubleshooting.md)。Skill 不自动安装、联网下载二进制、修改系统权限或扩大授权范围。
+渠道与验收边界见 [references/compatibility.md](references/compatibility.md)。失败处理见 [references/troubleshooting.md](references/troubleshooting.md)。

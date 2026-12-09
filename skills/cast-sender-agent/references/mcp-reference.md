@@ -33,5 +33,5 @@ MCP资源cast://desktop/state支持read／subscribe／unsubscribe，通知notifi
 ## 可选控制面板
 
 - 用户需要原生控制面板时，用新 `get_session` 取得完整 `target`，调用一次 `show_cast_controls`，支持该参数时传 `web_link:false`。优先使用宿主提供的右侧全屏面板，宿主可回退到内嵌显示。支持统一面板的版本使用 `ui://cast-sender/controls-v2.html`，旧资源 URI 继续兼容；以当前 Host 返回的描述为准。普通聊天和翻页不重复打开面板。
-- 用户明确选择浏览器入口时，按实际工具 schema 请求链接并读取结构化结果的 `data.web_control`。仅在 `available=true` 且返回 `url` 时，把完整同机链接直接交给当前用户。统一面板的链接票据有效期为 60 秒且只能兑换一次，应保留原样并避免写入日志、共享文档或持久配置。面板刷新时可传 `web_link:false`，避免重复发票据。
+- 用户明确选择 H5，或请求面板时宿主无法显示原生面板，按实际工具 schema 请求 `web_link:true`。`data.web_control.available=true` 且有 `url` 时，立即在回复首行给出一个可点击的「打开 H5 控制面板」链接，链接地址原样保留，包括 `#` 片段。统一面板的链接票据有效期为 60 秒且只能兑换一次。链接失效时重新读取同一会话并请求新链接。需要从内置浏览器切到系统浏览器时，使用尚未打开的新链接。面板刷新时可传 `web_link:false`。
 - HTTP 监听关闭或链接不可用时，使用 `reason` 说明原因，继续提供结构化状态和已授权工具。Skill 不代开 HTTP、不更改授权。关闭任一面板只结束该面板的交互，会话仍由 Runtime 管理。

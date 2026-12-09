@@ -16,4 +16,10 @@ The MCP App and local Web panel share HTML, JavaScript, and controls. The MCP Ap
 
 Skill ZIPs and future verified installers share this repository's Releases page. Each component has its own versioned tag. Installer releases will identify the supported operating system and architecture and include integrity checks and setup instructions.
 
+## npm Runtime installer catalog
+
+The npm package runs the same `setup` command through npm and npx. Setup checks the native Runtime CLI, registers the selected local MCP host, then reports whether a reload is required. The host always launches the installed native CLI from its stable path.
+
+For a Windows Runtime release, add one approved entry keyed by Node's architecture (`x64` or `arm64`) to `setup/runtime-releases.json`. Each entry records the exact GitHub release `tag`, installer `file`, length in `bytes`, `sha256`, and Windows leaf certificate `signerThumbprint`. Verify the installer uses the per-user `LabiCastRuntime` directory and supports unattended `/S` before populating the catalog. Rebuild the npm tarball and retest the exact catalog and installer bytes. An empty catalog lets the preview use an already installed Runtime.
+
 See the [roadmap](roadmap.md) for completed validation and open work.

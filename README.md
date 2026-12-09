@@ -18,6 +18,10 @@ Connect your AI agent to the screens around you — from smart TVs and Apple TV 
 
 No full desktop application is required when using the standalone runtime.
 
+## Install for an agent
+
+Use the Cast Anything npm tarball with `npx` or `npm exec`. The `setup` command finds the Runtime, connects it to the selected local agent, and prints the reload instructions. See the [installation guide](skills/cast-sender-agent/references/install.md) for commands and current Runtime installer availability.
+
 ## Just ask your AI
 
 - "Mirror my screen to the living room TV."

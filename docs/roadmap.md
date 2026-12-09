@@ -23,6 +23,19 @@ The [CLI reference](../skills/cast-sender-agent/references/cli-reference.md) and
 | Qualify the npm/npx distribution | `npm exec` and `npx` use the same `setup` entry point for Runtime discovery and per-agent MCP registration. Complete the cold-install acceptance with an approved signed Windows installer, pin its release metadata in the npm artifact, and qualify the exact public tarball. |
 | Complete panel coverage by host and channel | Verify Windows Web and a real MCP Apps host separately, including unsupported UI, link unavailable, and stale session cases. Validate the Mac App Store HTTP path on its signed sandbox build, including file and capture permissions. |
 | Deliver a persistent independent runtime | Implement and qualify the runtime without the Desktop App. Reuse the CLI/MCP command contract, session and operation semantics, and control panel assets. Verify start, reconnect, stop, permission handling, and installer lifecycle. The process-bound `--standalone` mode is a separate compatibility path. |
-| Qualify HarmonyOS PC | Verify the platform host, capture and content adapters, CLI/MCP and controls against a receiver before listing the Agent integration as supported. |
+| Qualify HarmonyOS PC | Run the consumer AppGallery, app-hosted Runtime, WorkBuddy, H5 and CLI milestones below, and publish support only for the qualified paths. |
 
 The current Skill update documents the shared commands, current and compatibility panel resource URIs, and the Web-to-text fallback. The [runtime overview](runtime.md) describes which component owns each interface.
+
+## HarmonyOS PC release and Skill roadmap
+
+Consumer installation starts in Huawei AppGallery. The first PC integration uses the existing LabiCast sender application and its native casting runtime. A future lightweight Runtime app would need its own supported distribution, signing, lifecycle and acceptance. Developer-signed installs and enterprise distribution have separate eligibility. [Huawei consumer installation](https://consumer.huawei.com/cn/support/content/zh-cn16078442/) · [Huawei enterprise distribution](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/permissions-for-enterprise-apps/)
+
+| Milestone | Acceptance |
+| --- | --- |
+| Host and distribution | On a consumer PC, verify the exact AppGallery listing, installed app cold launch and actual WorkBuddy version. Check authenticated loopback MCP, native command launch and file sharing separately. |
+| Shared session and H5 | The existing PC HAP exposes a single session to its UI and the local H5. Use a separate receiver to verify document casting, page synchronization, stale controls and stop. |
+| WorkBuddy and CLI | Verify MCP discovery, clickable H5 and real receiver controls in a new WorkBuddy chat. Publish stdio and CLI support only when the corresponding command can run and authenticate on a normal consumer machine. |
+| Skill and packaged release | Offer the verified AppGallery listing when the App is missing, or open the installed App and check `get_status`. Reuse the loaded connector, explain any required host reload or first-use approval, and retain the App's file and capture permission flows. Use npm/npx for a client or connector setup only when the host can execute it. The native App is installed by AppGallery. |
+
+Use the existing session and controls contract for tools, the MCP App client and local H5. The initial release covers the paths validated with the exact signed PC HAP. [WorkBuddy connector documentation](https://open.workbuddy.cn/docs/connector)

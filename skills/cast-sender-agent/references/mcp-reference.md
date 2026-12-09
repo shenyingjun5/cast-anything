@@ -1,7 +1,7 @@
 # MCP 参考
 
 stdio 的 JSON-RPC 协商版本为 2025-11-25、2025-06-18、2025-03-26。stdout 只输出单行协议消息。
-stdio进程显式配置`--agent-profile`或`LABI_CAST_AGENT_PROFILE`，先由App批准配对。`tools/list`仅列该客户端已授权的工具；未配对返回空工具表。撤销／到期后即使客户端缓存了旧工具表，Host仍拒绝调用。配对管理不是MCP业务工具。
+需要配对的 Desktop stdio 进程显式配置 `--agent-profile` 或 `LABI_CAST_AGENT_PROFILE`，先由 App 批准配对。`tools/list` 仅列该客户端已授权的工具；未配对返回空工具表。撤销／到期后即使客户端缓存了旧工具表，Host 仍拒绝调用。配对管理不是 MCP 业务工具。已连接的轻量 Runtime 以其实际工具与授权为准，不强制走 Desktop 配对。
 先读运行 Host 的 get_status，不以该清单假设具体安装包支持。
 
 | 用途 | 工具与要点 |
@@ -32,6 +32,6 @@ MCP资源cast://desktop/state支持read／subscribe／unsubscribe，通知notifi
 
 ## 可选控制面板
 
-- 用户需要控制面板时，用 `get_session` 取得完整 `target`，再调用 `show_cast_controls({target})`。支持 MCP Apps 的客户端根据工具响应的资源描述加载运行时提供的 HTML。支持统一面板的版本使用 `ui://cast-sender/controls-v2.html`，旧资源 URI 继续兼容。以当前 Host 返回的描述为准。
-- 对浏览器入口，读取结构化结果的 `data.web_control`。仅在 `available=true` 且返回 `url` 时，把完整同机链接直接交给当前用户。统一面板的链接票据有效期为 60 秒且只能兑换一次，应保留原样并避免写入日志、共享文档或持久配置。面板刷新时可传 `web_link:false`，避免重复发票据。
+- 用户需要原生控制面板时，用新 `get_session` 取得完整 `target`，调用一次 `show_cast_controls`，支持该参数时传 `web_link:false`。优先使用宿主提供的右侧全屏面板，宿主可回退到内嵌显示。支持统一面板的版本使用 `ui://cast-sender/controls-v2.html`，旧资源 URI 继续兼容；以当前 Host 返回的描述为准。普通聊天和翻页不重复打开面板。
+- 用户明确选择浏览器入口时，按实际工具 schema 请求链接并读取结构化结果的 `data.web_control`。仅在 `available=true` 且返回 `url` 时，把完整同机链接直接交给当前用户。统一面板的链接票据有效期为 60 秒且只能兑换一次，应保留原样并避免写入日志、共享文档或持久配置。面板刷新时可传 `web_link:false`，避免重复发票据。
 - HTTP 监听关闭或链接不可用时，使用 `reason` 说明原因，继续提供结构化状态和已授权工具。Skill 不代开 HTTP、不更改授权。关闭任一面板只结束该面板的交互，会话仍由 Runtime 管理。

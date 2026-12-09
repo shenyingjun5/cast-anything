@@ -1,13 +1,13 @@
 ---
 name: cast-sender-agent
-description: 通过蜡笔投屏 Desktop 的 CLI 或 MCP，把本地图片、视频、文档、指定屏幕或窗口投到电视，并控制当前投屏。用于设备或投屏码连接、翻页、布局、音量和镜像控制；不负责安装接收端、开启 ADB 或发布。
+description: 通过蜡笔投屏 Desktop 的 CLI 或 MCP，把本地图片、视频、文档、指定屏幕或窗口投到电视，并在日常聊天或可用的原生控制面板中控制当前投屏。用于设备或投屏码连接、翻页、布局、音量和镜像控制；不负责安装接收端、开启 ADB 或发布。
 ---
 
 # 蜡笔投屏 Agent
 
-优先使用已连接的蜡笔投屏 MCP；否则用本 Skill 的 `scripts/resolve-cast-sender.*` 定位 CLI。CLI 默认控制正在运行的 Desktop，不自动启动或重新编译 App，也不默认走 `--standalone`。轻量 CLI 可以不包含独立投屏引擎。安装说明见 [references/install.md](references/install.md)。
+优先使用已连接的蜡笔投屏 MCP，包括已连接的轻量 Runtime；先查 `get_status`，控制当前会话时再查 `get_session`。已有连接可用时直接遵循其能力和授权，不要求重新配置 Desktop。否则用本 Skill 的 `scripts/resolve-cast-sender.*` 定位 CLI。CLI 默认控制正在运行的 Desktop，不自动启动或重新编译 App，也不默认走 `--standalone`。轻量 CLI 可以不包含独立投屏引擎。安装说明见 [references/install.md](references/install.md)。
 
-先在 Desktop「设置 → Agent 访问」开启入口，为本 Agent 使用独立 profile 配对并由用户批准权限／文件夹。MCP 配置或 CLI 显式选择该 profile；不复用其他 Agent 凭据，不自动批准／扩大权限。凭据存 OS 凭据库，不读取或输出 token。配对方法见 [references/install.md](references/install.md)。
+使用需要配对的 Desktop Host 时，在「设置 → Agent 访问」开启入口，为本 Agent 使用独立 profile 配对并由用户批准权限／文件夹。MCP 配置或 CLI 显式选择该 profile；不复用其他 Agent 凭据，不自动批准／扩大权限。凭据存 OS 凭据库，不读取或输出 token。配对方法见 [references/install.md](references/install.md)。
 
 先查 `get_status`，以 `tools[].available` 为准；未声明的能力不调用。不同 App／CLI 版本可能只有部分工具，不能按版本号或此 Skill 的示例猜测可用性。
 
@@ -25,6 +25,12 @@ description: 通过蜡笔投屏 Desktop 的 CLI 或 MCP，把本地图片、视�
 
 工具字段与 CLI 示例按需读 [references/mcp-reference.md](references/mcp-reference.md)、[references/cli-reference.md](references/cli-reference.md)。
 
+- 用户说「下一页」「上一页」或「第 N 页」时，先读新 `get_session` 并确认仍是用户当前选定的设备和投屏 session。不重新选择设备、重新投送或打开新卡片。按当前 Host 实际提供的状态和工具选择以下路径。
+- Runtime 的 `document` 投影提供当前 job、零基页码和总页数时，用同一 `job_id` 及目标 `page_index` 调用一次已授权的 `select_document_page`。完成后重读 session，核对设备、session、job 和实际页码。
+- Desktop 的 `playback` 投影必须满足 `kind=document`、`unit=page`、`pageSize=1`，其 `target` 与新读到的顶层 `target` 完全相同，具有稳定的 `registrationId`，且不忙，`currentIndex` 和 `itemCount` 有效。调用一次已授权的 `set_media_playback`，传新鲜 `target`、`registration_id` 和目标 `index`。完成后重读 session，核对同一设备、投屏 session、`registrationId` 和实际 `currentIndex`。
+- 两条路径均以零基当前页和总页数计算目标，下一页加 1，上一页减 1，第 N 页为 N-1。越界时说明已到边界或页码无效，不发送写操作。使用 Host 支持的唯一幂等键，以从 1 开始的页码报告实际结果。状态或工具缺失、注册不存在、媒体受保护或仅供本地 UI 控制时，说明能力或状态不足，不猜测。target 过期、身份变化或结果未知时不重选、重投或自动重放，读取原操作／状态并报告。
+- 聊天和卡片都反映同一权威会话状态；播放、图片、镜像、音量与停止等指令按当前实际媒体、连接及可用能力处理，不把文档翻页映射到其他媒体，也不假设所有 Host 都提供同一组工具或播放策略。
+
 - 音量用连接级 `get_receiver_volume`／`set_receiver_volume`，不每次先同步 Get；真实音量来自 SDK 订阅，SOAP 接受不等于回读值。
 - 图片操作使用稳定 `image_id`，不猜 Canvas window slot。改布局先读队列版本和接收端上限，字符串版本原样传回。延迟文档目录不重发成 ready 图片队列。
 - 镜像换源只在现有能力支持时显式设置 screen/window；`source_change_applied=false` 或 rolled-back 不算成功。系统声音、暂停和电视音量是不同操作。
@@ -34,6 +40,6 @@ description: 通过蜡笔投屏 Desktop 的 CLI 或 MCP，把本地图片、视�
 
 需要持续观察时用 `get_events` 游标分页，或订阅 `cast://desktop/state` 的 MCP resource。通知只提示变化，资源／SDK 状态才提供值；`resync_required` 时重新读 session，不重放写命令。没有该工具时低频、有期限地读状态即可。
 
-用户需要可操作面板时，先读取当前会话，在能力可用时调用 `show_cast_controls`（CLI 为 `panel show`）。支持 MCP Apps 的宿主可内嵌控件；用户使用浏览器或宿主没有内嵌能力时，提供运行时实际返回的同机控制链接。缺少可用链接时，继续用文字和已授权工具控制。普通起播或翻页无需请求面板。旧面板失效后重新核对会话。详见 [MCP 与面板](references/mcp-reference.md#可选控制面板)。
+用户明确要求控制面板或需要可视交互控制时，若 Host 公布 `show_cast_controls` 且客户端支持 MCP Apps，先用新 `get_session` 核对当前会话，原样传精确 `target` 调用一次 `show_cast_controls`，支持该参数时传 `web_link:false`。优先使用宿主提供的右侧全屏原生面板；宿主只提供正文内嵌时使用其内嵌显示，不声称已在侧栏打开。普通聊天、起播或翻页不重复打开卡片。若原生 UI 不可用，说明实际情况，以文字／结构化状态和已授权工具继续；不擅自打开网页。旧卡片失效后重新核对会话，不让旧卡控制新媒体。CLI 保持独立的显式 `panel show` 行为。 用户明确选择浏览器时，可按 [MCP 与面板](references/mcp-reference.md#可选控制面板) 使用运行时实际提供的同机链接。
 
 渠道与验收边界见 [references/compatibility.md](references/compatibility.md)；失败处理见 [references/troubleshooting.md](references/troubleshooting.md)。Skill 不自动安装、联网下载二进制、修改系统权限或扩大授权范围。

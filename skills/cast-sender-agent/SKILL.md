@@ -5,9 +5,9 @@ description: 通过蜡笔投屏 Desktop 的 CLI 或 MCP，把本地图片、视�
 
 # 蜡笔投屏 Agent
 
-优先使用已连接的 Cast Anything MCP；先查 `get_status`，控制当前会话时再查 `get_session`。MCP 未加载时按 [安装和连接](references/install.md) 定位已有官方 Runtime CLI。同机 CLI 可用时可立即完成用户要求的操作。用户要求安装或接通 MCP 时，用已核对的 Cast Anything npm 制品运行 `setup`，或对已有 Runtime 运行技能自带的直接配置脚本。只配置当前宿主，读不到新工具时提示重载。WorkBuddy 首次发现自定义连接器时，引导用户在 WorkBuddy 点「信任」。重载后实际调用 MCP `get_status` 验证连接。
+先确定用户发起投屏的电脑。优先使用已确认连接到该电脑的 Cast Anything MCP，调用 `get_status`，控制当前会话时再查 `get_session`。安装或配置前确认发起投屏的电脑和实际执行环境属于同一台设备。已确认是鸿蒙电脑时按 [鸿蒙电脑安装和连接](references/install.md#鸿蒙电脑) 处理；已确认同机 Windows／macOS 时按 [安装和连接](references/install.md) 定位或安装 Runtime，并按需自动配置当前 Agent。远程或执行位置、平台不明确时，先核实发起投屏的电脑与可在该电脑执行的入口。同机 CLI 可用时可直接完成用户要求的操作。配置后工具未加载时提示重载；WorkBuddy 实际提示首次信任时，引导用户完成宿主的信任操作。重载后调用 MCP `get_status` 验证连接。
 
-独立 Runtime 按当前系统用户运行，正常使用不要求打开 Desktop 或办理配对。已连接旧版 Desktop Host 时，按 [旧版连接流程](references/install.md#旧版-desktop-host) 操作。
+Windows／macOS 独立 Runtime 按当前系统用户运行，正常使用不要求打开 Desktop 或办理配对。已连接旧版 Desktop Host 时，按 [旧版连接流程](references/install.md#旧版-desktop-host) 操作。
 
 先查 `get_status`，以 `tools[].available` 为准；未声明的能力不调用。不同 App／CLI 版本可能只有部分工具，不能按版本号或此 Skill 的示例猜测可用性。
 
